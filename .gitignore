@@ -16,3 +16,4 @@ __pycache__/
 # CAD intermediates (keep exported .step/.stl/.dxf — they ARE deliverables)
 *.fcstd
 *.brep
+*.glb
