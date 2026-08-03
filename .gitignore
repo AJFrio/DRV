@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# OpenCode / tooling state (plan file lives in .omo/plans, tracked by notepad)
+.codegraph
+.omo/
+
+# CAD intermediates (keep exported .step/.stl/.dxf — they ARE deliverables)
+*.fcstd
+*.brep
