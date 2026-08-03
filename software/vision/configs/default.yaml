@@ -1,0 +1,50 @@
+# DRV lane-assist vision defaults: 640x480 input, 10 Hz setpoint output.
+# Locked constants (plan .omo/plans/2026-08-03-lane-assist.md — change via plan
+# amendment only): gain_px 15 decideg/px, clamp ±12000 decideg, smoothing
+# window 5, emit cadence 10 Hz, baud 115200.
+image:
+  width: 640
+  height: 480
+
+# Lower-band ROI (full width, rows 55%..100%). Polygon vertices, clockwise.
+roi:
+  - [4, 264]
+  - [635, 264]
+  - [635, 479]
+  - [4, 479]
+
+preprocess:
+  blur_ksize: 5      # Gaussian kernel, odd
+  canny_low: 50
+  canny_high: 150
+
+hough:
+  rho: 1             # px
+  theta_deg: 1       # deg
+  threshold: 40
+  min_line_length: 40
+  max_line_gap: 25
+
+slope_min: 0.5       # reject near-horizontal segments (|dy/dx| below this)
+lookahead: 0.6       # lane-center error measured at 0.6 * height
+gain_px: 15          # decideg per px of lane-center error (LOCKED default)
+clamp_decideg: 12000 # absolute setpoint clamp (LOCKED, = PROTOCOL.md max)
+smoothing_window: 5  # rolling-buffer frames (LOCKED default)
+max_hold_frames: 3   # hold last good setpoint across this many detection misses
+
+serial:
+  port: /dev/ttyACM0 # Pi 5 <-> Arduino Mega USB
+  baud: 115200       # LOCKED
+
+homography:
+  enabled: false     # optional bird's-eye IPM; poly2 fits when enabled
+  src:               # trapezoid in the camera frame (BL, BR, TL, TR-ish order)
+    - [80, 455]
+    - [560, 455]
+    - [245, 265]
+    - [395, 265]
+  dst:               # rectangle in the bird's-eye frame
+    - [100, 479]
+    - [540, 479]
+    - [100, 265]
+    - [540, 265]
