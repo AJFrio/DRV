@@ -1,0 +1,8 @@
+# wokwi-cli project config. Firmware built with:
+#   arduino-cli compile --fqbn arduino:avr:mega --output-dir circuitry/wokwi/build <staged sketch dir>
+# (arduino-cli requires the .ino basename to match its directory, so sketch.ino
+# is staged into a same-named temp dir before compile; see TESTLOG/README in T9.)
+[wokwi]
+version = 1
+firmware = 'build/sketch.ino.hex'
+elf = 'build/sketch.ino.elf'

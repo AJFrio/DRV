@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "DRV lane-assist (T8 minimal skeleton)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-mega",
+      "id": "mega",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_en_pullup",
+      "top": -60,
+      "left": 255,
+      "attrs": { "value": "10000" }
+    }
+  ],
+  "connections": [
+    [ "mega:1", "$serialMonitor:RX", "", [] ],
+    [ "mega:0", "$serialMonitor:TX", "", [] ],
+    [ "mega:4", "r_en_pullup:1", "green", [] ],
+    [ "mega:5", "r_en_pullup:1", "green", [] ],
+    [ "r_en_pullup:2", "mega:5V", "red", [] ]
+  ],
+  "serialMonitor": {
+    "display": "auto",
+    "newline": "lf",
+    "convertEol": false
+  },
+  "dependencies": {}
+}
