@@ -1,0 +1,31 @@
+Wokwi CLI v0.26.1 (9d71b975b7eb)
+Connected to Wokwi Simulation API 1.0.0-20260803-gf69c6c93
+Starting simulation...
+
+[S4 proximity auto-disengage and re-arm] delay 250ms
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+[S4 proximity auto-disengage and re-arm] Expected text matched: "<A,0,0,0*5D>"
+[S4 proximity auto-disengage and re-arm] delay 100ms
+<A,1,0,0*5C>
+<A,1,0,0*5C>
+[S4 proximity auto-disengage and re-arm] Expected text matched: "<A,1,0,0*5C>"
+<EVT,3,
+[S4 proximity auto-disengage and re-arm] Expected text matched: "<EVT,3,"
+398*46>
+<A,0,0,0*5D>
+[S4 proximity auto-disengage and re-arm] Expected text matched: "<A,0,0,0*5D>"
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,1,0,0*5C>
+[S4 proximity auto-disengage and re-arm] Expected text matched: "<A,1,0,0*5C>"
+[S4 proximity auto-disengage and re-arm] Scenario completed successfully

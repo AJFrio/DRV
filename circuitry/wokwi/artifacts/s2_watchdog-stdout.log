@@ -1,0 +1,24 @@
+Wokwi CLI v0.26.1 (9d71b975b7eb)
+Connected to Wokwi Simulation API 1.0.0-20260803-gf69c6c93
+Starting simulation...
+
+[S2 watchdog fault and reset] delay 250ms
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+[S2 watchdog fault and reset] Expected text matched: "<A,0,0,0*5D>"
+[S2 watchdog fault and reset] delay 100ms
+<A,1,0,0*5C>
+<A,1,0,0*5C>
+[S2 watchdog fault and reset] Expected text matched: "<A,1,0,0*5C>"
+<EVT,1*5A>
+[S2 watchdog fault and reset] Expected text matched: "<EVT,1*5A>"
+<A,2,0,1*5E>
+[S2 watchdog fault and reset] Expected text matched: "<A,2,0,1*5E>"
+[S2 watchdog fault and reset] delay 50ms
+[S2 watchdog fault and reset] delay 150ms
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+[S2 watchdog fault and reset] Expected text matched: "<A,0,0,0*5D>"
+[S2 watchdog fault and reset] Scenario completed successfully

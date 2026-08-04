@@ -1,0 +1,18 @@
+Wokwi CLI v0.26.1 (9d71b975b7eb)
+Connected to Wokwi Simulation API 1.0.0-20260803-gf69c6c93
+Starting simulation...
+
+[S3 e-stop latch] delay 250ms
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+<A,0,0,0*5D>
+[S3 e-stop latch] Expected text matched: "<A,0,0,0*5D>"
+[S3 e-stop latch] delay 100ms
+<A,1,0,0*5C>
+<A,1,0,0*5C>
+[S3 e-stop latch] Expected text matched: "<A,1,0,0*5C>"
+<EVT,2*59>
+[S3 e-stop latch] Expected text matched: "<EVT,2*59>"
+<A,3,0,2*5C>
+[S3 e-stop latch] Expected text matched: "<A,3,0,2*5C>"
+[S3 e-stop latch] Scenario completed successfully
