@@ -1,34 +1,64 @@
 {
   "version": 1,
-  "author": "DRV lane-assist (T8 minimal skeleton)",
+  "author": "DRV lane-assist (T9 full simulation)",
   "editor": "wokwi",
   "parts": [
-    {
-      "type": "wokwi-arduino-mega",
-      "id": "mega",
-      "top": 0,
-      "left": 0,
-      "attrs": {}
-    },
-    {
-      "type": "wokwi-resistor",
-      "id": "r_en_pullup",
-      "top": -60,
-      "left": 255,
-      "attrs": { "value": "10000" }
-    }
+    { "type": "wokwi-arduino-mega", "id": "mega", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "drv", "top": 18, "left": 382, "attrs": {} },
+    { "type": "wokwi-stepper-motor", "id": "stepper", "top": 40, "left": 565, "attrs": { "size": "17" } },
+    { "type": "wokwi-resistor", "id": "r_en_pullup", "top": -64, "left": 340, "attrs": { "value": "10000" } },
+    { "type": "wokwi-pushbutton", "id": "btn_estop", "top": -116, "left": 455, "attrs": { "color": "red", "label": "E-STOP" } },
+    { "type": "wokwi-pushbutton", "id": "sw_engage", "top": 318, "left": 214, "attrs": { "color": "green" } },
+    { "type": "wokwi-potentiometer", "id": "pot_dist", "top": 284, "left": 392, "attrs": { "value": "1.0" } },
+    { "type": "wokwi-buzzer", "id": "buzz", "top": 260, "left": 566, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_green", "top": 382, "left": 382, "attrs": { "color": "green", "label": "ENGAGED" } },
+    { "type": "wokwi-led", "id": "led_red", "top": 382, "left": 462, "attrs": { "color": "red", "label": "FAULT" } },
+    { "type": "wokwi-resistor", "id": "r_green", "top": 380, "left": 330, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_red", "top": 380, "left": 410, "attrs": { "value": "220" } }
   ],
   "connections": [
     [ "mega:1", "$serialMonitor:RX", "", [] ],
     [ "mega:0", "$serialMonitor:TX", "", [] ],
-    [ "mega:4", "r_en_pullup:1", "green", [] ],
-    [ "mega:5", "r_en_pullup:1", "green", [] ],
-    [ "r_en_pullup:2", "mega:5V", "red", [] ]
+
+    [ "mega:5V", "r_en_pullup:2", "red", [] ],
+    [ "r_en_pullup:1", "drv:ENABLE", "green", [] ],
+    [ "r_en_pullup:1", "mega:4", "green", [] ],
+    [ "r_en_pullup:1", "mega:5", "green", [] ],
+    [ "r_en_pullup:1", "btn_estop:1.l", "green", [] ],
+    [ "btn_estop:2.l", "mega:5V", "red", [] ],
+
+    [ "mega:2", "drv:STEP", "blue", [] ],
+    [ "mega:3", "drv:DIR", "purple", [] ],
+    [ "mega:5V", "drv:VDD", "red", [] ],
+    [ "mega:GND.1", "drv:GND", "black", [] ],
+    [ "drv:SLEEP", "drv:RESET", "orange", [] ],
+    [ "mega:5V", "drv:MS1", "red", [] ],
+    [ "mega:5V", "drv:MS2", "red", [] ],
+    [ "mega:GND.1", "drv:MS3", "black", [] ],
+    [ "mega:5V", "drv:VMOT", "red", [] ],
+
+    [ "drv:1B", "stepper:B-", "orange", [] ],
+    [ "drv:1A", "stepper:B+", "orange", [] ],
+    [ "drv:2A", "stepper:A+", "yellow", [] ],
+    [ "drv:2B", "stepper:A-", "yellow", [] ],
+
+    [ "sw_engage:1.l", "mega:8", "green", [] ],
+    [ "sw_engage:2.l", "mega:GND.1", "black", [] ],
+
+    [ "pot_dist:VCC", "mega:5V", "red", [] ],
+    [ "pot_dist:GND", "mega:GND.1", "black", [] ],
+    [ "pot_dist:SIG", "mega:A0", "green", [] ],
+
+    [ "buzz:2", "mega:9", "green", [] ],
+    [ "buzz:1", "mega:GND.1", "black", [] ],
+
+    [ "mega:10", "r_green:1", "green", [] ],
+    [ "r_green:2", "led_green:A", "green", [] ],
+    [ "led_green:C", "mega:GND.1", "black", [] ],
+    [ "mega:11", "r_red:1", "red", [] ],
+    [ "r_red:2", "led_red:A", "red", [] ],
+    [ "led_red:C", "mega:GND.1", "black", [] ]
   ],
-  "serialMonitor": {
-    "display": "auto",
-    "newline": "lf",
-    "convertEol": false
-  },
+  "serialMonitor": { "display": "auto", "newline": "lf", "convertEol": false },
   "dependencies": {}
 }
