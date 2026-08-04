@@ -176,8 +176,9 @@ void loop() {
   // --- e-stop release probe completion (RST path) ---
   if (estop_probe && now - estop_probe_ms >= ESTOP_PROBE_MS) {
     estop_probe = false;
+    const bool released = (digitalRead(PIN_EN_SENSE) == LOW);
     en_power(false);
-    if (digitalRead(PIN_EN_SENSE) == LOW) {  // released: node followed EN_OUT LOW
+    if (released) {  // released: node followed EN_OUT LOW
       state = ST_DISENGAGED;
       fault = FT_NONE;
     }  // else still asserted: latch holds
