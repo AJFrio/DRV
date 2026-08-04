@@ -1,0 +1,16 @@
+name: S4 proximity auto-disengage and re-arm
+version: 1
+author: DRV
+steps:
+  - set-control: { part-id: pot_dist, control: position, value: 1.0 }
+  - delay: 250ms
+  - wait-serial: '<A,0,0,0*5D>'
+  - set-control: { part-id: sw_engage, control: pressed, value: 1 }
+  - write-serial: "<PING*10>\n"
+  - delay: 100ms
+  - wait-serial: '<A,1,0,0*5C>'
+  - set-control: { part-id: pot_dist, control: position, value: 0.1 }
+  - wait-serial: '<EVT,3,'
+  - wait-serial: '<A,0,0,0*5D>'
+  - set-control: { part-id: pot_dist, control: position, value: 1.0 }
+  - wait-serial: '<A,1,0,0*5C>'

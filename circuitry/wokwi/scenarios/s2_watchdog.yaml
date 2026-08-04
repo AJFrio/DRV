@@ -1,0 +1,17 @@
+name: S2 watchdog fault and reset
+version: 1
+author: DRV
+steps:
+  - set-control: { part-id: pot_dist, control: position, value: 1.0 }
+  - delay: 250ms
+  - wait-serial: '<A,0,0,0*5D>'
+  - set-control: { part-id: sw_engage, control: pressed, value: 1 }
+  - delay: 100ms
+  - wait-serial: '<A,1,0,0*5C>'
+  - wait-serial: '<EVT,1*5A>'
+  - wait-serial: '<A,2,0,1*5E>'
+  - set-control: { part-id: sw_engage, control: pressed, value: 0 }
+  - delay: 50ms
+  - write-serial: "<RST*55>\n"
+  - delay: 150ms
+  - wait-serial: '<A,0,0,0*5D>'

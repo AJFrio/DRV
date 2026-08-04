@@ -1,0 +1,32 @@
+name: S1 happy path engage and steer
+version: 1
+author: DRV
+steps:
+  - set-control: { part-id: pot_dist, control: position, value: 1.0 }
+  - delay: 250ms
+  - wait-serial: '<A,0,0,0*5D>'
+  - set-control: { part-id: sw_engage, control: pressed, value: 1 }
+  - delay: 120ms
+  - wait-serial: '<A,1,0,0*5C>'
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - delay: 100ms
+  - write-serial: "<S,+00300*67>\n"
+  - wait-serial: '<A,1,297,0*50>'
